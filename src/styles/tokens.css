@@ -1,0 +1,58 @@
+:root {
+  color-scheme: light;
+  --sans: Arial, "Helvetica Neue", Helvetica, "Liberation Sans", Arimo, sans-serif;
+  --serif: "Times New Roman", Times, "Liberation Serif", Tinos, serif;
+
+  --bg: #f6f6f3;
+  --surface: #ffffff;
+  --sunken: #ebebe6;
+  --text: #131313;
+  --muted: #464646;
+  --subtle: #676767;
+  --line: #d6d6cf;
+  --line-strong: #131313;
+  --focus: #1f5fc4;
+
+  --done: #20b35f;
+  --active: #f5a524;
+  --planned: #e5383b;
+  --done-ink: #137a3f;
+  --active-ink: #9a5800;
+  --planned-ink: #b8232a;
+
+  --night: #0c0c0d;
+  --night-raised: #18181a;
+  --night-text: #f2f2ee;
+  --night-muted: #b7b7b1;
+  --tower-body: #242426;
+
+  --beam: linear-gradient(90deg, #13254a 0%, #1f5fa6 26%, #8fd0f5 55%, #f19d91 78%, #e5383b 100%);
+
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --shell: 82rem;
+  --header-h: 4.25rem;
+  --section-space: clamp(4.5rem, 9vw, 8rem);
+  --radius: .375rem;
+
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e0e0f;
+  --surface: #161618;
+  --sunken: #1d1d20;
+  --text: #f1f1ed;
+  --muted: #c2c2bc;
+  --subtle: #96968f;
+  --line: #2c2c2f;
+  --line-strong: #f1f1ed;
+  --focus: #82b6ff;
+  --done-ink: #4fd389;
+  --active-ink: #ffc35a;
+  --planned-ink: #ff8285;
+  --night: #050506;
+  --night-raised: #121214;
+  --tower-body: #2c2c2f;
+}
