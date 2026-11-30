@@ -15,7 +15,6 @@ export function Contact() {
     <div className="shell">
       <header className="section-head" data-reveal>
         <h2 id="contact-title">{t('contactTitle')}</h2>
-        <p className="section-note">{t('contactNote')}</p>
       </header>
       <address className="contact-list" data-reveal>
         {links.map(link => {
