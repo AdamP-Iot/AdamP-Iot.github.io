@@ -8,6 +8,7 @@ interface Row {
   image: string;
   width: number;
   height: number;
+  focus: string;
   paragraphs: Text[];
 }
 
@@ -15,7 +16,7 @@ const rows: Row[] = [
   {
     id: '1',
     title: { cs: 'Kdo vlastně jsem?', en: 'Who am I?' },
-    image: 'studium', width: 1200, height: 900,
+    image: 'studium', width: 900, height: 1600, focus: '50% 42%',
     paragraphs: [
       {
         cs: 'Pocházím ze **Soběslavi** a studuji druhým rokem Aplikovanou informatiku na Fakultě informatiky a managementu Univerzity Hradec Králové.',
@@ -30,7 +31,7 @@ const rows: Row[] = [
   {
     id: '2',
     title: { cs: 'Technické zkušenosti', en: 'Technical experience' },
-    image: 'technika', width: 900, height: 1200,
+    image: 'technika', width: 900, height: 1200, focus: '50% 30%',
     paragraphs: [
       {
         cs: 'Na stáži v **Röchling Industrial** v Táboře jsem připravoval počítače s Windows, pomáhal se správou sítě a řešil požadavky uživatelů.',
@@ -49,7 +50,7 @@ const rows: Row[] = [
   {
     id: '3',
     title: { cs: 'A co dělám ve volném čase?', en: 'Away from the keyboard' },
-    image: 'plavani', width: 1200, height: 800,
+    image: 'plavani', width: 900, height: 1600, focus: '50% 12%',
     paragraphs: [
       {
         cs: 'Po škole rád vyměním klávesnici za činky nebo plavecké brýle. Pravidelně chodím do **posilovny**, kde se věnuji silovému tréninku, a **sportovně plavu**. Je třeba mít změnu čas od času',
@@ -72,7 +73,7 @@ export function About() {
     <div className="about-rows">
       {rows.map(row => <article className="about-row" key={row.id} data-reveal>
         <div className="about-photo">
-          <img src={'./media/about-' + row.image + '.webp'} alt="" width={row.width} height={row.height} loading="lazy" decoding="async"/>
+          <img src={'./media/about-' + row.image + '.webp'} alt="" width={row.width} height={row.height} style={{ objectPosition: row.focus }} loading="lazy" decoding="async"/>
         </div>
         <div className="about-copy">
           <h3>{p(row.title)}</h3>
