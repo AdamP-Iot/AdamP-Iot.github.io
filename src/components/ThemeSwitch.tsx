@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useI18n } from '../i18n';
 import { Icon } from './Icon';
 
-const themeColor = { light: '#f6f6f3', dark: '#0e0e0f' };
+const themeColor = { light: '#f4f4f1', dark: '#0b0c0e' };
 
 function applyTheme(dark: boolean) {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
@@ -11,7 +11,7 @@ function applyTheme(dark: boolean) {
 
 export function ThemeSwitch() {
   const { t } = useI18n();
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(true);
 
   useEffect(() => {
     setDark(document.documentElement.dataset.theme === 'dark');

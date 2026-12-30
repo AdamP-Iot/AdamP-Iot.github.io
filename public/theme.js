@@ -2,8 +2,10 @@
 try {
   var root = document.documentElement;
   var saved = localStorage.getItem('ap-theme');
-  var theme = saved === 'light' || saved === 'dark' ? saved : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  // The hall starts at night; the switch in the header turns the lights on.
+  var theme = saved === 'light' ? 'light' : 'dark';
+  if (!/\/projekty\//.test(location.pathname)) root.dataset.inHall = '';
   root.dataset.theme = theme;
-  if (theme === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0e0e0f');
+  if (theme === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f4f4f1');
   if (localStorage.getItem('ap-lang') === 'en') root.dataset.langPending = '';
 } catch (e) {}

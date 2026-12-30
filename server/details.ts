@@ -98,8 +98,8 @@ export const details: Record<ProjectId, CaseStudy> = {
       {
         title: { cs: '3D model', en: 'The 3D model' },
         body: {
-          cs: ['Tělo je sestavené z anatomických dat BodyParts3D, která vydalo japonské centrum DBCLS. Každý z 31 svalů v atlasu jde rozsvítit zvlášť. Když vyberete hluboký sval, ty nad ním zprůhlední, takže je vidět, kde opravdu leží.', 'První verze měla kreslenou 2D mapu. Dnešní plochá mapa v tréninkovém plánu je obkreslená přímo z 3D modelu.'],
-          en: ['The body is built from BodyParts3D, anatomical data published by the Japanese centre DBCLS. Each of the 31 muscles in the atlas can be lit up on its own. When you pick a deep muscle, the ones above it turn transparent, so you can see where it really lies.', 'The first version had a drawn 2D map. The flat map in the training plan is now traced straight from the 3D model.'],
+          cs: ['Tělo je sestavené z anatomických dat BodyParts3D, která vydalo japonské centrum DBCLS. Každý z 31 svalů v atlasu jde rozsvítit zvlášť. Když vyberete hluboký sval, ty nad ním zprůhlední, takže je vidět, kde opravdu leží. Posuvníkem jde tělo odkrývat od povrchu až na kostru.', 'První verze měla kreslenou 2D mapu. Dnešní plochá mapa v tréninkovém plánu je obkreslená přímo z 3D modelu.'],
+          en: ['The body is built from BodyParts3D, anatomical data published by the Japanese centre DBCLS. Each of the 31 muscles in the atlas can be lit up on its own. When you pick a deep muscle, the ones above it turn transparent, so you can see where it really lies. A slider peels the body from the surface down to the skeleton.', 'The first version had a drawn 2D map. The flat map in the training plan is now traced straight from the 3D model.'],
         },
       },
       {

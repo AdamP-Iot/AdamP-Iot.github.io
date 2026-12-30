@@ -3,6 +3,8 @@ import { projects, type CaseStudy, type Project } from '../content/portfolio';
 import { statusLabel, useI18n } from '../i18n';
 import { Icon } from './Icon';
 import { detailHref } from './Projects';
+import { SpontyMap } from './SpontyMap';
+import { Telemetry } from './Telemetry';
 
 export function nextProject(project: Project) {
   const index = projects.findIndex(item => item.id === project.id);
@@ -25,7 +27,7 @@ export function CaseStudyView({ project, study, standalone = false, onNext }: {
   const Part = standalone ? 'h2' : 'h3';
   const next = nextProject(project);
 
-  return <article className={'case case-' + project.id}>
+  return <article className={'case case-' + project.id + ' case-is-' + project.status}>
     <header className="case-head">
       <Heading className="case-title" id="case-title">{p(project.name)}</Heading>
       <p className="case-lead">{p(study.lead)}</p>
@@ -39,6 +41,9 @@ export function CaseStudyView({ project, study, standalone = false, onNext }: {
     </dl>
 
     {project.image && <img className="case-image" src={project.image.file} alt={p(project.image.alt)} width={project.image.width} height={project.image.height}/>}
+
+    {project.id === 'sponty' && <div className="case-stage"><SpontyMap/></div>}
+    {project.id === 'opentelemetry' && <div className="case-stage"><Telemetry/></div>}
 
     <div className="case-sections">
       {study.sections.map(section => <section className="case-section" key={section.title.cs}>

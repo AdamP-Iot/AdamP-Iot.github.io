@@ -9,33 +9,46 @@
   unicode-range: U+100-130, U+132-151, U+154-17F, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1E80-1E85, U+1E9E, U+1EF2-1EF9;
 }
 
+@property --lamp { syntax: '<color>'; inherits: true; initial-value: #2fd673; }
+
 :root {
   color-scheme: light;
-  --page: #f6f6f3;
-  --sunken: #e9e9e4;
+  --page: #f4f4f1;
+  --sunken: #e6e6e1;
   --ink: #131313;
   --soft: #55554f;
   --line: #cbcbc3;
   --focus: #1f5fc4;
+  --wash: .13;
 
   --done: #14a04e;
   --active: #ee9200;
   --planned: #dc2127;
 
+  --night: #0c0d0f;
+  --night-ink: #f3f3ef;
+  --night-soft: #b6b8bc;
+
   --head: 4rem;
-  --side: clamp(1.125rem, 4.5vw, 4.5rem);
-  --space: clamp(5rem, 10vw, 9rem);
+  --side: clamp(1.125rem, 4.2vw, 4.5rem);
+  --space: clamp(6rem, 13vw, 12rem);
   --ease: cubic-bezier(.23, 1, .32, 1);
+
+  --lamp: #2fd673;
+  transition: --lamp .35s linear;
 }
+:root[data-lamp='active']:not([data-point]), :root[data-point='active'] { --lamp: #ffab2e; }
+:root[data-lamp='planned']:not([data-point]), :root[data-point='planned'] { --lamp: #ff3b40; }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --page: #0e0e0f;
-  --sunken: #1c1c1f;
-  --ink: #f1f1ed;
-  --soft: #b0b0a9;
-  --line: #3a3a3e;
+  --page: #0b0c0e;
+  --sunken: #1a1c1f;
+  --ink: #f3f3ef;
+  --soft: #aeb0b3;
+  --line: #35383d;
   --focus: #82b6ff;
   --done: #2fca6d;
   --active: #ffab2e;
   --planned: #ff5257;
+  --wash: .3;
 }

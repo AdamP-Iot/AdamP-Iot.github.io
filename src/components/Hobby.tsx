@@ -4,8 +4,9 @@ import { useI18n } from '../i18n';
 export function Hobby() {
   const { t } = useI18n();
   return <section className="hobby" id="konicek" aria-labelledby="hobby-title" tabIndex={-1}>
-    <h2 id="hobby-title">{t('hobbyTitle')}</h2>
+    <img className="hobby-board" src="./media/esp32.webp" alt={t('boardAlt')} width={2000} height={1250} loading="lazy" decoding="async"/>
     <div className="hobby-text">
+      <h2 id="hobby-title">{t('hobbyTitle')}</h2>
       <p>{t('hobbyWhy')}</p>
       <p>{t('hobbyNote')} <a href={owner.github}>{t('hobbyGithub')}</a></p>
     </div>

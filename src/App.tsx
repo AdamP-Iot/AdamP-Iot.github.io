@@ -5,7 +5,7 @@ import { Header, Brand } from './components/Header';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { Hobby } from './components/Hobby';
-import { Tower, useLamp } from './components/Tower';
+import { useLamp } from './components/Tower';
 import { Projects } from './components/Projects';
 import { Contact, Footer } from './components/Contact';
 import { CaseStudyDialog, CaseStudyView } from './components/CaseStudy';
@@ -78,13 +78,8 @@ function Home() {
   return <>
     <a className="skip-link" href="#projekty">{t('skip')}</a>
     <Header/>
-    <div className="page">
-      <div>
-        <main><Hero/><About/><Hobby/><Projects onOpen={open}/><Contact/></main>
-        <Footer/>
-      </div>
-      <Tower/>
-    </div>
+    <main className="page"><Hero/><About/><Hobby/><Projects onOpen={open}/><Contact/></main>
+    <Footer/>
     {selected && <CaseStudyDialog key={selected.id} project={selected} onDismiss={close} onNext={openNext}/>}
   </>;
 }

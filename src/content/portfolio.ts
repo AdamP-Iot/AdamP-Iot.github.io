@@ -97,8 +97,8 @@ export const projects: Project[] = [
     image: {
       file: './media/muscle-atlas.webp', width: 1440, height: 900,
       alt: {
-        cs: 'Muscle Atlas: 3D model zad s červeně zvýrazněnými rombickými svaly a vedle něj seznam cviků.',
-        en: 'Muscle Atlas: a 3D model of the back with the rhomboids in red and a list of exercises beside it.',
+        cs: 'Muscle Atlas: tmavý 3D model zad s rozžhaveným širokým svalem zádovým a vedle něj seznam cviků.',
+        en: 'Muscle Atlas: a dark 3D model of the back with the latissimus glowing and a list of exercises beside it.',
       },
     },
   },

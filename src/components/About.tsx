@@ -69,14 +69,20 @@ function rich(text: string): ReactNode {
 
 export function About() {
   const { t, p } = useI18n();
+  const [who, tech, free] = rows;
+  const photo = (row: Row) => <img className={'photo photo-' + row.image} src={'./media/about-' + row.image + '.webp'} alt={p(row.alt)} width={row.width} height={row.height} loading="lazy" decoding="async"/>;
+  const text = (row: Row) => <div className="about-text">
+    <h3>{p(row.title)}</h3>
+    {row.paragraphs.map(paragraph => <p key={paragraph.cs}>{rich(p(paragraph))}</p>)}
+  </div>;
   return <section className="about" id="o-mne" aria-labelledby="about-title" tabIndex={-1}>
     <h2 id="about-title">{t('aboutTitle')}</h2>
-    {rows.map(row => <article className={'about-row about-' + row.image} key={row.id}>
-      <img src={'./media/about-' + row.image + '.webp'} alt={p(row.alt)} width={row.width} height={row.height} loading="lazy" decoding="async"/>
-      <div>
-        <h3>{p(row.title)}</h3>
-        {row.paragraphs.map(paragraph => <p key={paragraph.cs}>{rich(p(paragraph))}</p>)}
-      </div>
-    </article>)}
+    <article className="about-row about-who">
+      <img className="photo photo-portrait" src="./media/portrait.webp" width="800" height="960" alt={t('portraitAlt')} loading="lazy" decoding="async"/>
+      {text(who)}
+      {photo(who)}
+    </article>
+    <article className="about-row about-tech">{photo(tech)}{text(tech)}</article>
+    <article className="about-row about-free">{photo(free)}{text(free)}</article>
   </section>;
 }
