@@ -1,10 +1,10 @@
 import { renderToString } from 'react-dom/server';
 import App, { StandalonePage } from './App';
-import { projects, type Project } from './content/portfolio';
+import { owner, projects, type Project } from './content/portfolio';
 import { details } from '../server/details';
 import { makeVCard } from '../server/api';
 
-export { projects, details, makeVCard };
+export { owner, projects, details, makeVCard };
 
 export const renderHome = () => renderToString(<App/>);
 
@@ -13,7 +13,7 @@ const safeJson = (value: unknown) => JSON.stringify(value).replaceAll('<', '\\u0
 
 export function renderProjectDocument(template: string, project: Project, meta = '') {
   const study = details[project.id];
-  const name = escapeAttr(project.name.cs + ' · Adam Picka');
+  const name = escapeAttr(project.name.cs + ', Adam Picka');
   const description = escapeAttr(study.lead.cs);
   const body = renderToString(<StandalonePage project={project} study={study}/>);
   return template
