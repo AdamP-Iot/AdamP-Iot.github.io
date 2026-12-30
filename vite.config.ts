@@ -43,7 +43,6 @@ export default defineConfig(({ mode }) => ({
   esbuild: { jsx: 'automatic' },
   define: { __STATIC_PAGES__: JSON.stringify(mode === 'pages') },
   build: { outDir: 'dist/client', emptyOutDir: true },
-  server: { allowedHosts: ['terminal.local'], host: '0.0.0.0' },
   plugins: [{
     name: 'portfolio-api',
     configureServer(server) {
