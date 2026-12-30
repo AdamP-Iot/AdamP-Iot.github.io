@@ -49,10 +49,10 @@ export const projects: Project[] = [
     category: { cs: 'Průmyslové IoT', en: 'Industrial IoT' },
     label: { cs: 'Maturitní práce', en: 'Graduation project' },
     summary: {
-      cs: 'Monitoring světelné signalizace výrobních linek.',
-      en: 'Monitoring the signal towers of production lines.',
+      cs: 'Zařízení s ESP32, které hlídá signální sloup výrobní linky. O stavu linky tak ví i ten, kdo zrovna nestojí u stroje.',
+      en: 'An ESP32 device that watches the signal tower of a production line, so people know its status even when they are not at the machine.',
     },
-    highlight: { cs: '3. místo, krajské kolo SOČ 2025', en: '3rd place, SOČ 2025 regional round' },
+    highlight: { cs: '3. místo v krajském kole SOČ 2025', en: '3rd place in the 2025 regional round of SOČ' },
     technologies: [same('ESP32'), same('IoT'), same('Open source')],
     image: {
       file: './media/beaconnet.webp', width: 644, height: 857,
@@ -70,12 +70,12 @@ export const projects: Project[] = [
     category: { cs: 'Webový vývoj', en: 'Web development' },
     label: { cs: 'Školní projekt', en: 'School project' },
     summary: {
-      cs: 'Můj první web.',
-      en: 'My first website.',
+      cs: 'Můj první web: ukázkový obchod se streetwearem, bez frameworku.',
+      en: 'My first website: a demo streetwear shop, written without a framework.',
     },
     technologies: [same('HTML5'), same('CSS'), same('JavaScript')],
     image: {
-      file: './media/novamoda.webp', width: 2047, height: 450,
+      file: './media/novamoda.webp', width: 1280, height: 500,
       alt: {
         cs: 'Úvodní stránka NovaModa s oranžovým nadpisem Tvůj street wear.',
         en: 'The NovaModa home page with the orange headline Tvůj street wear.',
@@ -90,15 +90,15 @@ export const projects: Project[] = [
     category: { cs: 'Webová aplikace', en: 'Web application' },
     label: { cs: 'Osobní projekt', en: 'Personal project' },
     summary: {
-      cs: 'Interaktivní atlas svalů',
-      en: 'Interactive muscle atlas',
+      cs: 'Atlas svalů ve 3D. Kliknete na sval a uvidíte, kam se upíná, co dělá a jak vypadají cviky, které ho trénují.',
+      en: 'A 3D muscle atlas. Click a muscle to see where it attaches, what it does and how to do the exercises that train it.',
     },
-    technologies: [same('React'), same('TypeScript'), same('Node.js'), same('Redis')],
+    technologies: [same('React'), same('TypeScript'), same('Three.js'), same('Node.js'), same('Redis')],
     image: {
-      file: './media/muscle-atlas.webp', width: 1600, height: 1000,
+      file: './media/muscle-atlas.webp', width: 1440, height: 900,
       alt: {
-        cs: 'Muscle Atlas: mapa těla se zvýrazněným svalem a popisem, jak ho trénovat.',
-        en: 'Muscle Atlas: a body map with one muscle highlighted and notes on how to train it.',
+        cs: 'Muscle Atlas: 3D model zad s červeně zvýrazněnými rombickými svaly a vedle něj seznam cviků.',
+        en: 'Muscle Atlas: a 3D model of the back with the rhomboids in red and a list of exercises beside it.',
       },
     },
   },
@@ -109,8 +109,8 @@ export const projects: Project[] = [
     year: '2026',
     category: { cs: 'Mobilní aplikace', en: 'Mobile app' },
     summary: {
-      cs: 'Aplikace pro spontánní setkávání lidí v okolí.',
-      en: 'An app for spontaneous meetups with people nearby.',
+      cs: 'Aplikace pro chvíle, kdy máte čas a hledáte někoho na konkrétní aktivitu v okolí.',
+      en: 'An app for when you have time and want company for something specific nearby.',
     },
     technologies: [same('React'), same('TypeScript'), same('Supabase')],
   },
