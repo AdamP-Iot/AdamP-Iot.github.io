@@ -8,7 +8,7 @@ interface Row {
   image: string;
   width: number;
   height: number;
-  focus: string;
+  alt: Text;
   paragraphs: Text[];
 }
 
@@ -16,7 +16,8 @@ const rows: Row[] = [
   {
     id: '1',
     title: { cs: 'Kdo vlastně jsem?', en: 'Who am I?' },
-    image: 'studium', width: 900, height: 1600, focus: '50% 42%',
+    image: 'studium', width: 900, height: 1600,
+    alt: { cs: 'Adam s bernardýnem na podzimní procházce.', en: 'Adam with a St Bernard on an autumn walk.' },
     paragraphs: [
       {
         cs: 'Pocházím ze **Soběslavi** a studuji druhým rokem Aplikovanou informatiku na Fakultě informatiky a managementu Univerzity Hradec Králové.',
@@ -31,7 +32,8 @@ const rows: Row[] = [
   {
     id: '2',
     title: { cs: 'Technické zkušenosti', en: 'Technical experience' },
-    image: 'technika', width: 900, height: 1200, focus: '50% 30%',
+    image: 'technika', width: 900, height: 1200,
+    alt: { cs: 'Pracovní stůl s notebookem, multimetrem, nářadím a spoustou kabelů.', en: 'A work desk with a laptop, a multimeter, tools and a lot of cables.' },
     paragraphs: [
       {
         cs: 'Na stáži v **Röchling Industrial** v Táboře jsem připravoval počítače s Windows, pomáhal se správou sítě a řešil požadavky uživatelů.',
@@ -50,7 +52,8 @@ const rows: Row[] = [
   {
     id: '3',
     title: { cs: 'A co dělám ve volném čase?', en: 'Away from the keyboard' },
-    image: 'plavani', width: 900, height: 1600, focus: '50% 12%',
+    image: 'plavani', width: 900, height: 1600,
+    alt: { cs: 'Adam zezadu na slunné terase.', en: 'Adam from behind on a sunny terrace.' },
     paragraphs: [
       {
         cs: 'Po škole rád vyměním klávesnici za činky nebo plavecké brýle. Pravidelně chodím do **posilovny**, kde se věnuji silovému tréninku, a **sportovně plavu**. Čas od času je potřeba změna.',
@@ -66,20 +69,14 @@ function rich(text: string): ReactNode {
 
 export function About() {
   const { t, p } = useI18n();
-  return <section className="about shell" id="o-mne" aria-labelledby="about-title" tabIndex={-1}>
-    <header className="section-head" data-reveal>
-      <h2 id="about-title">{t('aboutTitle')}</h2>
-    </header>
-    <div className="about-rows">
-      {rows.map(row => <article className="about-row" key={row.id} data-reveal>
-        <div className="about-photo">
-          <img src={'./media/about-' + row.image + '.webp'} alt="" width={row.width} height={row.height} style={{ objectPosition: row.focus }} loading="lazy" decoding="async"/>
-        </div>
-        <div className="about-copy">
-          <h3>{p(row.title)}</h3>
-          {row.paragraphs.map(paragraph => <p key={paragraph.cs}>{rich(p(paragraph))}</p>)}
-        </div>
-      </article>)}
-    </div>
+  return <section className="about" id="o-mne" aria-labelledby="about-title" tabIndex={-1}>
+    <h2 id="about-title">{t('aboutTitle')}</h2>
+    {rows.map(row => <article className={'about-row about-' + row.image} key={row.id}>
+      <img src={'./media/about-' + row.image + '.webp'} alt={p(row.alt)} width={row.width} height={row.height} loading="lazy" decoding="async"/>
+      <div>
+        <h3>{p(row.title)}</h3>
+        {row.paragraphs.map(paragraph => <p key={paragraph.cs}>{rich(p(paragraph))}</p>)}
+      </div>
+    </article>)}
   </section>;
 }

@@ -6,6 +6,7 @@ import { ThemeSwitch } from './ThemeSwitch';
 
 const sections: { id: string; label: UiKey }[] = [
   { id: 'o-mne', label: 'navAbout' },
+  { id: 'konicek', label: 'navHobby' },
   { id: 'projekty', label: 'navProjects' },
   { id: 'kontakt', label: 'navContact' },
 ];

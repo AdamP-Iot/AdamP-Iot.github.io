@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { projectById, type CaseStudy, type Project } from './content/portfolio';
 import { LangProvider, useI18n } from './i18n';
-import { useReveal } from './motion';
 import { Header, Brand } from './components/Header';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
+import { Hobby } from './components/Hobby';
+import { Tower, useLamp } from './components/Tower';
 import { Projects } from './components/Projects';
 import { Contact, Footer } from './components/Contact';
 import { CaseStudyDialog, CaseStudyView } from './components/CaseStudy';
@@ -18,7 +19,7 @@ function Home() {
   const { t } = useI18n();
   const [selected, setSelected] = useState<Project>();
   const opener = useRef<HTMLElement | null>(null);
-  useReveal();
+  useLamp();
 
   const restoreFocus = () => {
     const target = opener.current ?? document.getElementById('projekty');
@@ -77,15 +78,19 @@ function Home() {
   return <>
     <a className="skip-link" href="#projekty">{t('skip')}</a>
     <Header/>
-    <main><Hero/><About/><Projects onOpen={open}/><Contact/></main>
-    <Footer/>
+    <div className="page">
+      <div>
+        <main><Hero/><About/><Hobby/><Projects onOpen={open}/><Contact/></main>
+        <Footer/>
+      </div>
+      <Tower/>
+    </div>
     {selected && <CaseStudyDialog key={selected.id} project={selected} onDismiss={close} onNext={openNext}/>}
   </>;
 }
 
 function Standalone({ project, study }: { project: Project; study: CaseStudy }) {
   const { t } = useI18n();
-  useReveal();
   return <>
     <header className="masthead">
       <div className="header-inner">
@@ -97,7 +102,7 @@ function Standalone({ project, study }: { project: Project; study: CaseStudy }) 
         </div>
       </div>
     </header>
-    <main className="standalone shell"><CaseStudyView project={project} study={study} standalone/></main>
+    <main className="standalone"><CaseStudyView project={project} study={study} standalone/></main>
     <Footer home="./#uvod"/>
   </>;
 }
