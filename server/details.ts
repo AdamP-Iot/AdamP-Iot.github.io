@@ -8,7 +8,7 @@ export const details: Record<ProjectId, CaseStudy> = {
       en: 'An ESP32 device that watches a production line’s signal tower, so people know the line’s status even when they are not standing next to the machine.',
     },
     
-    facts: [{ label: { cs: 'Zadavatel', en: 'Client' }, value: { cs: 'Röchling Industrial', en: 'Röchling Industrial' } }],
+    facts: [{ label: { cs: 'Kde vznikl', en: 'Developed at' }, value: { cs: 'Röchling Industrial', en: 'Röchling Industrial' } }],
     sections: [
       {
         title: { cs: 'Výchozí situace', en: 'The problem' },
@@ -90,56 +90,42 @@ export const details: Record<ProjectId, CaseStudy> = {
   'muscle-atlas': {
     id: 'muscle-atlas',
     lead: {
-      cs: 'Atlas svalů pro lidi, kteří chtějí rozumět tomu, co v posilovně dělají. U každého svalu ukazuje, kde leží, jaký pohyb ho trénuje a jak vypadá správná technika.',
-      en: 'A muscle atlas for people who want to understand what they do in the gym. For every muscle it shows where it sits, which movement trains it and what good form looks like.',
+      cs: 'Atlas svalů pro kamarády, kteří nevěděli, jak některé partie trénovat. U každého svalu ukazuje, kam se upíná, co dělá a jak vypadá cvik, který ho zatíží.',
+      en: 'A muscle atlas for friends who did not know how to train certain parts. For every muscle it shows where it attaches, what it does and what the exercise that loads it looks like.',
     },
-    
+
     sections: [
       {
-        title: { cs: 'Proč', en: 'Why' },
+        title: { cs: '3D model', en: 'The 3D model' },
         body: {
-          cs: ['V posilovně se dá snadno naučit, co cvičit. Mnohem těžší je pochopit proč. Chtěl jsem místo, kde se k vědě za tréninkem dostane i člověk, který nečte studie.'],
-          en: ['In the gym it is easy to learn what to do and much harder to understand why. I wanted a place where anyone can get to the science behind training without reading research papers.'],
+          cs: ['Tělo je sestavené z anatomických dat BodyParts3D, která vydalo japonské centrum DBCLS. Každý z 31 svalů v atlasu jde rozsvítit zvlášť. Když vyberete hluboký sval, ty nad ním zprůhlední, takže je vidět, kde opravdu leží.', 'První verze měla kreslenou 2D mapu. Dnešní plochá mapa v tréninkovém plánu je obkreslená přímo z 3D modelu.'],
+          en: ['The body is built from BodyParts3D, anatomical data published by the Japanese centre DBCLS. Each of the 31 muscles in the atlas can be lit up on its own. When you pick a deep muscle, the ones above it turn transparent, so you can see where it really lies.', 'The first version had a drawn 2D map. The flat map in the training plan is now traced straight from the 3D model.'],
         },
       },
       {
-        title: { cs: 'Mapa těla', en: 'The body map' },
+        title: { cs: 'Cviky', en: 'Exercises' },
         body: {
-          cs: ['Základem je 2D mapa těla zepředu i zezadu s 31 svaly v 8 skupinách. Po klepnutí na sval se ukáže, kde přesně leží, jaký pohyb v kloubu vytváří, jak ho trénovat a kolik sérií týdně potřebuje.', 'Pohled zezadu ukazuje na jedné straně povrchovou a na druhé hlubokou vrstvu svalů, podobně jako anatomický atlas.'],
-          en: ['At its core is a 2D map of the body, front and back, with 31 muscles in 8 groups. Tap a muscle to see exactly where it sits, which joint movement it produces, how to train it and how many sets a week it needs.', 'The back view shows the surface layer on one side and the deep layer on the other, much like an anatomy atlas.'],
+          cs: ['Ke každému z 32 cviků patří video s opravdovým člověkem, příprava, provedení a časté chyby. Video se načte z YouTube, až když ho pustíte.'],
+          en: ['Each of the 32 exercises comes with a video of a real person, the setup, the steps and common mistakes. The video loads from YouTube only when you press play.'],
         },
       },
       {
-        title: { cs: 'Animace cviků', en: 'Exercise animations' },
+        title: { cs: 'Zdroje', en: 'Sources' },
         body: {
-          cs: ['Každý z 32 cviků má vlastní animaci. Pohání je jednoduchý 2D kinematický model: pozice jsou popsané úhly kloubů a pohyb prochází fázemi zvedání, výdrže, spouštění a protažení ve skutečném tempu. Svaly, které cvik zatěžuje, se při pohybu rozsvítí.'],
-          en: ['Each of the 32 exercises has its own animation. A simple 2D kinematic model drives them: positions are described by joint angles, and the movement runs through lifting, holding, lowering and stretching at a real tempo. The muscles an exercise works light up as it moves.'],
+          cs: ['Doporučení odkazují na publikované studie. Obsah vznikl s pomocí AI a vlastní rešerše a nejsem certifikovaný trenér, takže ho berte jako výchozí bod.'],
+          en: ['The advice links to published studies. The content was made with the help of AI and my own research, and I am not a certified trainer, so treat it as a starting point.'],
         },
       },
       {
-        title: { cs: 'Program a věda', en: 'Program and science' },
+        title: { cs: 'Technicky', en: 'Under the hood' },
         body: {
-          cs: ['Součástí je můj třídenní tréninkový plán s heatmapou týdenního objemu, která ukazuje, kolik těžkých sérií dostane každý sval. Doporučení vycházejí z osmi principů svalového růstu a z deseti publikovaných studií.'],
-          en: ['It includes my three-day training plan with a weekly volume heatmap that shows how many hard sets each muscle gets. The advice is based on eight principles of muscle growth and ten published studies.'],
-        },
-      },
-      {
-        title: { cs: 'Technické řešení', en: 'Under the hood' },
-        body: {
-          cs: ['Frontend je v Reactu a TypeScriptu, backend tvoří serverless funkce v Node.js na Vercelu. Návštěvnost se měří bez cookies: z návštěvy se každý den počítá anonymní otisk, který se v Redisu ukládá jen jako součet. Celá aplikace je v češtině i angličtině.'],
-          en: ['The frontend is React and TypeScript, the backend is a set of Node.js serverless functions on Vercel. Visits are counted without cookies: each day a visit becomes an anonymous fingerprint that Redis stores only as a total. The whole app is available in Czech and English.'],
-        },
-      },
-      {
-        title: { cs: 'Co dál', en: 'What’s next' },
-        body: {
-          cs: ['Projekt je ve vývoji. Dalším krokem je výraznější vizuální identita a vlastní ilustrace.'],
-          en: ['The project is in progress. Next up is a stronger visual identity and custom illustrations.'],
+          cs: ['Frontend je v Reactu a TypeScriptu, 3D kreslí Three.js. Návštěvy počítají dvě serverless funkce na Vercelu bez cookies: sůl pro otisk návštěvníka platí jeden den a v Redisu zůstává jen součet.'],
+          en: ['The frontend is React and TypeScript, and Three.js draws the 3D. Two serverless functions on Vercel count visits without cookies: the salt for a visitor’s fingerprint lasts one day, and Redis keeps only totals.'],
         },
       },
     ],
     links: [
-      { label: { cs: 'Otevřít aplikaci', en: 'Open the app' }, url: 'https://muscle-atlas-adamp.vercel.app/', icon: 'globe' },
+      { label: { cs: 'Otevřít Muscle Atlas', en: 'Open Muscle Atlas' }, url: 'https://muscle-atlas-adamp.vercel.app/', icon: 'globe' },
       { label: { cs: 'Zdrojový kód', en: 'Source code' }, url: 'https://github.com/AdamP-Iot/muscle-atlas', icon: 'github' },
     ],
   },
