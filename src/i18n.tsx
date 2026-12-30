@@ -16,8 +16,8 @@ const ui = {
   heroKicker: { cs: 'Software / Networks / IoT', en: 'Software / Networks / IoT' },
   heroLead: { cs: 'Software, Sítě a všechno mezi tím.', en: 'Software, Networks and everything in between.' },
   heroCopy: {
-    cs: 'Studuji Softwarové inženírstvý na Univerzitě Hradec Králové. Píšu webové aplikace v Reactu a TypeScriptu a stavím zařízení s ESP32.',
-    en: 'I study Softwarove Engineering at the University of Hradec Králové. I write web applications in React and TypeScript and build devices with the ESP32.',
+    cs: 'Studuji aplikovanou informatiku na Univerzitě Hradec Králové. Píšu webové aplikace v Reactu a TypeScriptu a stavím zařízení s ESP32.',
+    en: 'I study Applied Informatics at the University of Hradec Králové. I write web applications in React and TypeScript and build devices with the ESP32.',
   },
   heroProjects: { cs: 'Projekty', en: 'Projects' },
   heroCv: { cs: 'Stáhnout CV', en: 'Download CV (Czech)' },

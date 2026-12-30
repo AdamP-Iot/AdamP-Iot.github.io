@@ -53,8 +53,8 @@ const rows: Row[] = [
     image: 'plavani', width: 900, height: 1600, focus: '50% 12%',
     paragraphs: [
       {
-        cs: 'Po škole rád vyměním klávesnici za činky nebo plavecké brýle. Pravidelně chodím do **posilovny**, kde se věnuji silovému tréninku, a **sportovně plavu**. Je třeba mít změnu čas od času',
-        en: 'After school I happily swap the keyboard for dumbbells or swimming goggles. I do strength training in the gym regularly and swim as a sport. TIts good to have a change every now and then ',
+        cs: 'Po škole rád vyměním klávesnici za činky nebo plavecké brýle. Pravidelně chodím do **posilovny**, kde se věnuji silovému tréninku, a **sportovně plavu**. Čas od času je potřeba změna.',
+        en: 'After school I happily swap the keyboard for dumbbells or swimming goggles. I do strength training in the gym regularly and swim as a sport. It is good to have a change every now and then.',
       },
     ],
   },
