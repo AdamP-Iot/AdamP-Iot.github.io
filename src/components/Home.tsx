@@ -52,7 +52,7 @@ export function About() {
         <div className="lead">{t('aboutLead').split('\n').map(line => <p key={line}>{line}</p>)}</div>
         <p><a className="button" href={owner.cv}>{t('cv')}</a></p>
       </div>
-      <img src="./media/portret.webp" alt={t('portraitAlt')} width={800} height={960} loading="lazy"/>
+      <img src="./media/portret-2.webp" alt={t('portraitAlt')} width={800} height={960} loading="lazy"/>
     </div>
 
     <div className="part">
