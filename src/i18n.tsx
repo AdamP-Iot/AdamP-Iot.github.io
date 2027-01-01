@@ -18,8 +18,8 @@ const ui = {
   cv: { cs: 'Životopis (PDF)', en: 'CV (PDF, in Czech)' },
   aboutTitle: { cs: 'Něco málo o\u00a0mně', en: 'About me' },
   aboutLead: {
-    cs: 'Switche ve výrobní firmě jsem nastavoval ještě před maturitou. Teď studuji druhým rokem aplikovanou informatiku v Hradci Králové, mám za sebou tři kurzy od Cisca a mířím na správu sítí. A když mi něco chybí, postavím si to sám.',
-    en: 'I was configuring switches in a manufacturing company before I even finished secondary school. Now I am in my second year of Applied Informatics in Hradec Králové, I have three Cisco courses behind me and I am heading for network administration. And when something is missing, I build it myself.',
+    cs: 'L2\u00a0switche ve výrobním prostředí firmy jsem konfiguroval ještě před maturitou.\nTeď studuji druhým rokem aplikovanou informatiku v Hradci Králové, mám za sebou tři kurzy od Cisca a mířím na správu sítí.\nA když mi něco chybí, postavím si to sám.',
+    en: 'I was configuring L2\u00a0switches in a company’s production environment before I even finished secondary school.\nNow I am in my second year of Applied Informatics in Hradec Králové, I have three Cisco courses behind me and I am heading for network administration.\nAnd when something is missing, I build it myself.',
   },
   workTitle: { cs: 'Profesně', en: 'Work' },
   skillsTitle: { cs: 'Co ovládám', en: 'What I work with' },

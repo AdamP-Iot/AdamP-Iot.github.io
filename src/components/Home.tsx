@@ -49,7 +49,7 @@ export function About() {
   return <Section id="o-mne" title="aboutTitle">
     <div className="lead-row">
       <div>
-        <p className="lead">{t('aboutLead')}</p>
+        <div className="lead">{t('aboutLead').split('\n').map(line => <p key={line}>{line}</p>)}</div>
         <p><a className="button" href={owner.cv}>{t('cv')}</a></p>
       </div>
       <img src="./media/portret.webp" alt={t('portraitAlt')} width={800} height={960} loading="lazy"/>
