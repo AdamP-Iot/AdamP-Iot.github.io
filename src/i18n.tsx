@@ -18,28 +18,35 @@ const ui = {
   cv: { cs: 'Životopis (PDF)', en: 'CV (PDF, in Czech)' },
   aboutTitle: { cs: 'Něco málo o\u00a0mně', en: 'About me' },
   aboutLead: {
-    cs: 'Studuji druhým rokem na Univerzitě Hradec Králové a chci se věnovat správě sítí. Mám z ní maturitu, kurz od Cisca a praxi z IT oddělení výrobní firmy.',
-    en: 'I am in my second year at the University of Hradec Králové and I want to work in network administration. I studied it at secondary school, finished a Cisco course in it and did an internship in the IT department of a manufacturing company.',
+    cs: 'Switche ve výrobní firmě jsem nastavoval ještě před maturitou. Teď studuji druhým rokem aplikovanou informatiku v Hradci Králové, mám za sebou tři kurzy od Cisca a mířím na správu sítí. A když mi něco chybí, postavím si to sám.',
+    en: 'I was configuring switches in a manufacturing company before I even finished secondary school. Now I am in my second year of Applied Informatics in Hradec Králové, I have three Cisco courses behind me and I am heading for network administration. And when something is missing, I build it myself.',
   },
   workTitle: { cs: 'Profesně', en: 'Work' },
   skillsTitle: { cs: 'Co ovládám', en: 'What I work with' },
   schoolTitle: { cs: 'Studium', en: 'Education' },
   lifeTitle: { cs: 'Osobní život', en: 'Outside work' },
   life: {
-    cs: 'Pocházím ze Soběslavi. Po škole rád vyměním klávesnici za činky nebo plavecké brýle. Pravidelně chodím do posilovny, kde se věnuji silovému tréninku, a sportovně plavu.',
-    en: 'I come from Soběslav. After school I like to swap the keyboard for dumbbells or swimming goggles. I do strength training in the gym regularly and swim as a sport.',
+    cs: 'Pocházím ze Soběslavi. Po škole rád vyměním klávesnici za činky nebo plavecké brýle.',
+    en: 'I come from Soběslav. After school I like to swap the keyboard for dumbbells or swimming goggles.',
+  },
+  lifeSport: {
+    cs: 'Pravidelně chodím do posilovny, kde se věnuji silovému tréninku, a sportovně plavu.',
+    en: 'I do strength training in the gym regularly and swim as a sport.',
   },
   lifeWeb: {
     cs: 'Weby a aplikace jsou taky koníček, dělám je ve volném čase a učím se na nich nové věci.',
     en: 'Websites and apps are a hobby too. I make them in my free time and learn new things on them.',
   },
-  lifeRest: { cs: 'Angličtina B2, řidičský průkaz skupiny B.', en: 'English at B2, driving licence category B.' },
+  lifeRest: {
+    cs: 'Angličtinu mám na profesionální úrovni (B2), domluvím se v ní v práci i na cestách. Řidičák skupiny B mám taky.',
+    en: 'My English is at a professional level (B2), good enough for work and for travelling. I also have a category B driving licence.',
+  },
   dogAlt: { cs: 'Adam s bernardýnem na podzimní procházce.', en: 'Adam with a St Bernard on an autumn walk.' },
   deskAlt: { cs: 'Pracovní stůl s notebookem, multimetrem, nářadím a spoustou kabelů.', en: 'A work desk with a laptop, a multimeter, tools and a lot of cables.' },
   portraitAlt: { cs: 'Portrét Adama Picky.', en: 'Portrait of Adam Picka.' },
   projectsTitle: { cs: 'Projekty', en: 'Projects' },
   more: { cs: 'Podrobnosti', en: 'Details' },
-  resultsTitle: { cs: 'Soutěže a\u00a0kurzy', en: 'Awards and\u00a0courses' },
+  resultsTitle: { cs: 'Soutěže a\u00a0kurzy', en: 'Achievements' },
   contactTitle: { cs: 'Kontakt', en: 'Contact' },
   email: { cs: 'E-mail', en: 'Email' },
   phone: { cs: 'Telefon', en: 'Phone' },
@@ -92,9 +99,12 @@ export function LangProvider({ children }: { children: ReactNode }) {
   return <LangContext.Provider value={value}>{children}</LangContext.Provider>;
 }
 
+/** Czech does not leave a one-letter word at the end of a line. */
+const tidy = (text: string) => text.replace(/(^|[ (\u00a0])([ksvzouaiKSVZOUAI]) /g, '$1$2\u00a0');
+
 export function useI18n() {
   const { lang, setLang } = useContext(LangContext);
-  const t = useCallback((key: UiKey) => ui[key][lang], [lang]);
-  const p = useCallback((text: Text) => text[lang], [lang]);
+  const p = useCallback((text: Text) => tidy(text[lang]), [lang]);
+  const t = useCallback((key: UiKey) => tidy(ui[key][lang]), [lang]);
   return { lang, setLang, t, p };
 }

@@ -25,7 +25,7 @@ export function CaseStudyView({ project, study, standalone = false, onNext }: {
   const next = nextProject(project);
 
   return <article className="case">
-    <Heading className="case-title">{p(project.name)}</Heading>
+    <Heading className="case-title">{p(project.title ?? project.name)}</Heading>
     <div className="case-body">
       <div className="case-side">
         <dl>
@@ -50,7 +50,7 @@ export function CaseStudyView({ project, study, standalone = false, onNext }: {
     </div>
     <a className="case-next" href={detailHref(next)} onClick={event => onNext?.(next, event)}>
       <span>{t('nextProject')}</span>
-      <strong>{p(next.name)}</strong>
+      <strong>{p(next.title ?? next.name)}</strong>
     </a>
   </article>;
 }

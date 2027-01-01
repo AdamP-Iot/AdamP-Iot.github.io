@@ -70,7 +70,7 @@ export function About() {
     <div className="part">
       <h3>{t('lifeTitle')}</h3>
       <div className="life">
-        <div><p>{t('life')}</p><p>{t('lifeWeb')}</p><p className="place">{t('lifeRest')}</p></div>
+        <div><p>{t('life')}</p><p>{t('lifeSport')}</p><p>{t('lifeWeb')}</p><p>{t('lifeRest')}</p></div>
         <img src="./media/pes.webp" alt={t('dogAlt')} width={900} height={1600} loading="lazy"/>
         <img src="./media/stul.webp" alt={t('deskAlt')} width={900} height={1200} loading="lazy"/>
       </div>
@@ -81,17 +81,16 @@ export function About() {
 export function Projects({ onOpen }: { onOpen: OpenProject }) {
   const { t, p } = useI18n();
   return <Section id="projekty" title="projectsTitle">
-    {projects.map(project => <article className="project" key={project.id}>
+    {projects.map(project => <article className={project.image ? 'project pictured' : 'project'} key={project.id}>
       {project.image && <a className="project-image" href={detailHref(project)} tabIndex={-1} aria-hidden="true" onClick={event => onOpen(project, event)}>
         <img src={project.image.file} alt="" width={project.image.width} height={project.image.height} loading="lazy"/>
       </a>}
       <div className="project-text">
         <p className="when"><i className={'lamp lamp-' + project.status} aria-hidden="true"/>{p(statusLabel[project.status])}, {project.year}</p>
-        <h3><a href={detailHref(project)} onClick={event => onOpen(project, event)}>{p(project.name)}</a></h3>
+        <h3><a href={detailHref(project)} onClick={event => onOpen(project, event)}>{p(project.title ?? project.name)}</a></h3>
         <p className="place">{p(project.kind)}</p>
         <p>{p(project.text)}</p>
         {project.award && <p className="award">{p(project.award)}</p>}
-        <p className="tech">{project.technologies.map(tech => p(tech)).join(', ')}</p>
         <p className="links">
           {project.visit && <a href={project.visit.url} target="_blank" rel="noopener">{p(project.visit.label)}<span className="unseen"> ({t('newWindow')})</span></a>}
           <a href={detailHref(project)} onClick={event => onOpen(project, event)}>{t('more')}<span className="unseen">: {p(project.name)}</span></a>

@@ -24,6 +24,8 @@ export interface Entry {
 export interface Project {
   id: ProjectId;
   name: Text;
+  /** For headings in Six Caps, where the two Ns run together. */
+  title?: Text;
   kind: Text;
   status: Status;
   year: string;
@@ -92,7 +94,7 @@ export const results: { title: Text; entries: Entry[] }[] = [
     entries: [{
       when: same('04/2025'),
       title: { cs: '3. místo v krajském kole SOČ', en: '3rd place in the regional round of SOČ' },
-      place: { cs: 'Obor Informatika, Jihočeský kraj. S projektem BeaconNet.', en: 'Student research competition, Informatics, South Bohemia. With the BeaconNet project.' },
+      place: { cs: 'Obor Informatika, Jihočeský kraj – projekt BeaconNet', en: 'Student research competition, Informatics, South Bohemia – BeaconNet project' },
       link: { label: { cs: 'Výsledková listina', en: 'Results' }, url: 'https://www.soc.cz/dokumenty/vysledkove_listiny/2025/2025-JHC.pdf' },
     }],
   },
@@ -106,7 +108,7 @@ export const results: { title: Text; entries: Entry[] }[] = [
     ],
   },
   {
-    title: { cs: 'Certifikát', en: 'Certificate' },
+    title: { cs: 'Certifikáty', en: 'Certificates' },
     entries: [{ when: same('04/2025'), title: same('ICDL Profile Certification'), place: same('ICDL') }],
   },
 ];
@@ -115,6 +117,7 @@ export const projects: Project[] = [
   {
     id: 'beaconnet',
     name: same('BeaconNet'),
+    title: same('Beacon Net'),
     kind: { cs: 'maturitní práce pro Röchling Industrial', en: 'graduation project for Röchling Industrial' },
     status: 'done',
     year: '2025',
