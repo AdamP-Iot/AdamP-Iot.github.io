@@ -2,9 +2,11 @@ import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react
 import { projectById, type CaseStudy, type Project } from './content/portfolio';
 import { LangProvider, useI18n } from './i18n';
 import { CaseStudyDialog, CaseStudyView } from './components/CaseStudy';
-import { Contact, Cv, Hero, Hobby, Projects } from './components/Home';
+import { Header } from './components/Header';
+import { About, Contact, Hero, Projects, Results } from './components/Home';
 import { Switches } from './components/Switches';
 
+const titleLink = (id: string) => document.querySelector<HTMLElement>('.project h3 a[href="./projekty/' + id + '.html"]');
 const selectedFromUrl = () => projectById(new URL(location.href).searchParams.get('projekt') ?? '');
 
 function Home() {
@@ -22,7 +24,7 @@ function Home() {
     const sync = () => {
       const current = selectedFromUrl();
       setSelected(current);
-      if (current && !opener.current) opener.current = document.querySelector('a[href="./projekty/' + current.id + '.html"]');
+      if (current && !opener.current) opener.current = titleLink(current.id);
       if (!current && opener.current) restoreFocus();
     };
     sync();
@@ -49,7 +51,7 @@ function Home() {
   function open(project: Project, event: MouseEvent<HTMLAnchorElement>) {
     if (!usable(event)) return;
     event.preventDefault();
-    opener.current = event.currentTarget;
+    opener.current = titleLink(project.id);
     const url = new URL(location.href);
     url.searchParams.set('projekt', project.id);
     history.pushState({ apDetail: true }, '', url);
@@ -62,14 +64,14 @@ function Home() {
     const url = new URL(location.href);
     url.searchParams.set('projekt', project.id);
     history.replaceState(history.state, '', url);
-    opener.current = document.querySelector('a[href="./projekty/' + project.id + '.html"]');
+    opener.current = titleLink(project.id);
     setSelected(project);
   }
 
   return <>
-    <a className="skip-link" href="#projekty">{t('skip')}</a>
-    <Hero/>
-    <main><Projects onOpen={open}/><Cv/><Hobby/></main>
+    <a className="skip-link" href="#o-mne">{t('skip')}</a>
+    <Header/>
+    <main><Hero/><About/><Projects onOpen={open}/><Results/></main>
     <Contact/>
     {selected && <CaseStudyDialog key={selected.id} project={selected} onDismiss={close} onNext={openNext}/>}
   </>;

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useI18n } from '../i18n';
 
-const colour = { light: '#ffffff', dark: '#000000' };
+const colour = { light: '#ffffff', dark: '#0a0a0a' };
 
 function applyTheme(dark: boolean) {
   const theme = dark ? 'dark' : 'light';

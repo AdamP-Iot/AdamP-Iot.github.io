@@ -1,77 +1,127 @@
-import type { MouseEvent } from 'react';
-import { cv, owner, projects, type Project } from '../content/portfolio';
-import { useI18n, type UiKey } from '../i18n';
-import { Giant } from './Giant';
-import { Switches } from './Switches';
-
-const sections: { id: string; label: UiKey }[] = [
-  { id: 'projekty', label: 'navProjects' },
-  { id: 'zivotopis', label: 'navCv' },
-  { id: 'konicek', label: 'navHobby' },
-  { id: 'kontakt', label: 'navContact' },
-];
+import type { MouseEvent, ReactNode } from 'react';
+import { owner, projects, results, schools, skills, work, type Entry, type Project } from '../content/portfolio';
+import { statusLabel, useI18n, type UiKey } from '../i18n';
 
 export const detailHref = (project: Project) => './projekty/' + project.id + '.html';
 export type OpenProject = (project: Project, event: MouseEvent<HTMLAnchorElement>) => void;
 
 export function Hero() {
   const { t } = useI18n();
-  return <header className="screen" id="uvod">
-    <p className="hello">{t('hello')}</p>
-    <div className="menu">
-      <nav aria-label={t('navLabel')}>{sections.map(section => <a key={section.id} href={'#' + section.id}>{t(section.label)}</a>)}</nav>
-      <Switches/>
+  return <section className="hero" id="uvod">
+    <div className="hero-picture" aria-hidden="true">
+      <picture><source media="(max-aspect-ratio: 1/1)" srcSet="./media/uvod/vyska.webp"/><img src="./media/uvod/sirka.webp" alt="" width={2200} height={1232} fetchPriority="high"/></picture>
+      {[0, 1, 2].map(n => <picture key={n} className={'leds leds-' + n}><source media="(max-aspect-ratio: 1/1)" srcSet={'./media/uvod/vyska-' + n + '.webp'}/><img src={'./media/uvod/sirka-' + n + '.webp'} alt="" width={2200} height={1232}/></picture>)}
     </div>
-    <h1><span className="unseen">{owner.name}</span><Giant text={owner.name}/></h1>
-  </header>;
+    <div className="hero-text">
+      <h1>{owner.name}</h1>
+      <p className="role">{t('role')}</p>
+      <p>{t('motto')}</p>
+      <p className="hero-links"><a className="button" href={owner.cv}>{t('cv')}</a><a href="#kontakt">{t('navContact')}</a></p>
+    </div>
+  </section>;
+}
+
+function Section({ id, title, children }: { id: string; title: UiKey; children: ReactNode }) {
+  const { t } = useI18n();
+  return <section className="section" id={id} aria-labelledby={id + '-title'} tabIndex={-1}>
+    <h2 id={id + '-title'}>{t(title)}</h2>
+    <div className="content">{children}</div>
+  </section>;
+}
+
+function Entries({ items }: { items: Entry[] }) {
+  const { t, p } = useI18n();
+  return <ul className="entries">
+    {items.map(item => <li key={item.title.cs}>
+      <p className="when">{p(item.when)}</p>
+      <div>
+        <h4>{p(item.title)}</h4>
+        <p className="place">{p(item.place)}</p>
+        {item.text && <p>{p(item.text)}</p>}
+        {item.link && <p><a href={item.link.url} target="_blank" rel="noopener">{p(item.link.label)}<span className="unseen"> ({t('newWindow')})</span></a></p>}
+      </div>
+    </li>)}
+  </ul>;
+}
+
+export function About() {
+  const { t, p } = useI18n();
+  return <Section id="o-mne" title="aboutTitle">
+    <div className="lead-row">
+      <div>
+        <p className="lead">{t('aboutLead')}</p>
+        <p><a className="button" href={owner.cv}>{t('cv')}</a></p>
+      </div>
+      <img src="./media/portret.webp" alt={t('portraitAlt')} width={800} height={960} loading="lazy"/>
+    </div>
+
+    <div className="part">
+      <h3>{t('workTitle')}</h3>
+      <Entries items={work}/>
+      <h4 className="skills-title">{t('skillsTitle')}</h4>
+      <dl className="skills">{skills.map(skill => <div key={skill.area.cs}><dt>{p(skill.area)}</dt><dd>{p(skill.list)}</dd></div>)}</dl>
+    </div>
+
+    <div className="part">
+      <h3>{t('schoolTitle')}</h3>
+      <Entries items={schools}/>
+    </div>
+
+    <div className="part">
+      <h3>{t('lifeTitle')}</h3>
+      <div className="life">
+        <div><p>{t('life')}</p><p>{t('lifeWeb')}</p><p className="place">{t('lifeRest')}</p></div>
+        <img src="./media/pes.webp" alt={t('dogAlt')} width={900} height={1600} loading="lazy"/>
+        <img src="./media/stul.webp" alt={t('deskAlt')} width={900} height={1200} loading="lazy"/>
+      </div>
+    </div>
+  </Section>;
 }
 
 export function Projects({ onOpen }: { onOpen: OpenProject }) {
   const { t, p } = useI18n();
-  return <section id="projekty" aria-label={t('navProjects')} tabIndex={-1}>
-    {projects.map(project => <article className="row" key={project.id}>
-      <h2><a href={detailHref(project)} onClick={event => onOpen(project, event)}>{p(project.name)}</a></h2>
-      <div>
+  return <Section id="projekty" title="projectsTitle">
+    {projects.map(project => <article className="project" key={project.id}>
+      {project.image && <a className="project-image" href={detailHref(project)} tabIndex={-1} aria-hidden="true" onClick={event => onOpen(project, event)}>
+        <img src={project.image.file} alt="" width={project.image.width} height={project.image.height} loading="lazy"/>
+      </a>}
+      <div className="project-text">
+        <p className="when"><i className={'lamp lamp-' + project.status} aria-hidden="true"/>{p(statusLabel[project.status])}, {project.year}</p>
+        <h3><a href={detailHref(project)} onClick={event => onOpen(project, event)}>{p(project.name)}</a></h3>
+        <p className="place">{p(project.kind)}</p>
         <p>{p(project.text)}</p>
-        <p className="soft">{p(project.info)}</p>
+        {project.award && <p className="award">{p(project.award)}</p>}
+        <p className="tech">{project.technologies.map(tech => p(tech)).join(', ')}</p>
         <p className="links">
           {project.visit && <a href={project.visit.url} target="_blank" rel="noopener">{p(project.visit.label)}<span className="unseen"> ({t('newWindow')})</span></a>}
-          <a href={detailHref(project)} onClick={event => onOpen(project, event)}>{p(project.more)}</a>
+          <a href={detailHref(project)} onClick={event => onOpen(project, event)}>{t('more')}<span className="unseen">: {p(project.name)}</span></a>
         </p>
       </div>
     </article>)}
-  </section>;
+  </Section>;
 }
 
-export function Cv() {
-  const { t, p } = useI18n();
-  return <section className="row row-top" id="zivotopis" aria-labelledby="cv-title" tabIndex={-1}>
-    <h2 id="cv-title">{t('cvTitle')}</h2>
-    <div>
-      <dl>{cv.map(item => <div key={item.where.cs}><dt>{p(item.when)}</dt><dd><strong>{p(item.where)}</strong>{p(item.what)}</dd></div>)}</dl>
-      <p>{t('cvSkills')}</p>
-      <p className="links"><a href={owner.cv}>{t('cvFile')}</a></p>
-    </div>
-  </section>;
-}
-
-export function Hobby() {
-  const { t } = useI18n();
-  return <section className="row" id="konicek" aria-labelledby="hobby-title" tabIndex={-1}>
-    <h2 id="hobby-title">{t('hobbyTitle')}</h2>
-    <div><p>{t('hobbySport')}</p><p>{t('hobbyWeb')}</p></div>
-  </section>;
+export function Results() {
+  const { p } = useI18n();
+  return <Section id="kurzy" title="resultsTitle">
+    {results.map(group => <div className="part" key={group.title.cs}>
+      <h3>{p(group.title)}</h3>
+      <Entries items={group.entries}/>
+    </div>)}
+  </Section>;
 }
 
 export function Contact() {
-  const { lang, t } = useI18n();
-  return <footer className="screen" id="kontakt" tabIndex={-1}>
-    <address>
-      <a href={'mailto:' + owner.email}>{owner.email}</a>
-      <a href={'tel:' + owner.tel}>{owner.phone}</a>
-      <a href={owner.github} rel="me noopener">GitHub</a>
-      <a href={owner.linkedin} rel="me noopener">LinkedIn</a>
-    </address>
-    <h2><span className="unseen">{t('navContact')}</span><Giant text={lang === 'cs' ? 'Napiš mi' : 'Say hello'}/></h2>
+  const { t } = useI18n();
+  return <footer>
+    <Section id="kontakt" title="contactTitle">
+      <dl className="contact">
+        <div><dt>{t('email')}</dt><dd><a href={'mailto:' + owner.email}>{owner.email}</a></dd></div>
+        <div><dt>{t('phone')}</dt><dd><a href={'tel:' + owner.tel}>{owner.phone}</a></dd></div>
+        <div><dt>GitHub</dt><dd><a href={owner.github} rel="me noopener">AdamP-Iot</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href={owner.linkedin} rel="me noopener">{owner.name}</a></dd></div>
+      </dl>
+    </Section>
+    <img className="cable-end" src="./media/uvod/konec.webp" alt="" width={1800} height={756} loading="lazy"/>
   </footer>;
 }
