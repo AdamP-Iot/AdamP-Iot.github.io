@@ -25,7 +25,7 @@ try {
   function pageMeta(relative) {
     if (!base) return '';
     const url = escape(new URL(relative, base).href);
-    return '<link rel="canonical" href="' + url + '"><meta property="og:url" content="' + url + '"><meta property="og:image" content="' + escape(new URL('media/portrait.webp', base).href) + '">';
+    return '<link rel="canonical" href="' + url + '"><meta property="og:url" content="' + url + '"><meta property="og:image" content="' + escape(new URL('media/og.jpg', base).href) + '">';
   }
   await mkdir(client + '/data', { recursive: true });
   await mkdir(client + '/projekty', { recursive: true });

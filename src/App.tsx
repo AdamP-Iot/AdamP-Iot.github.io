@@ -1,17 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { projectById, type CaseStudy, type Project } from './content/portfolio';
 import { LangProvider, useI18n } from './i18n';
-import { Header, Brand } from './components/Header';
-import { Hero } from './components/Hero';
-import { About } from './components/About';
-import { Hobby } from './components/Hobby';
-import { Tower, useLamp } from './components/Tower';
-import { Projects } from './components/Projects';
-import { Contact, Footer } from './components/Contact';
 import { CaseStudyDialog, CaseStudyView } from './components/CaseStudy';
-import { Icon } from './components/Icon';
-import { LangSwitch } from './components/LangSwitch';
-import { ThemeSwitch } from './components/ThemeSwitch';
+import { Contact, Cv, Hero, Hobby, Projects } from './components/Home';
+import { Switches } from './components/Switches';
 
 const selectedFromUrl = () => projectById(new URL(location.href).searchParams.get('projekt') ?? '');
 
@@ -19,7 +11,6 @@ function Home() {
   const { t } = useI18n();
   const [selected, setSelected] = useState<Project>();
   const opener = useRef<HTMLElement | null>(null);
-  useLamp();
 
   const restoreFocus = () => {
     const target = opener.current ?? document.getElementById('projekty');
@@ -77,14 +68,9 @@ function Home() {
 
   return <>
     <a className="skip-link" href="#projekty">{t('skip')}</a>
-    <Header/>
-    <div className="page">
-      <div>
-        <main><Hero/><About/><Hobby/><Projects onOpen={open}/><Contact/></main>
-        <Footer/>
-      </div>
-      <Tower/>
-    </div>
+    <Hero/>
+    <main><Projects onOpen={open}/><Cv/><Hobby/></main>
+    <Contact/>
     {selected && <CaseStudyDialog key={selected.id} project={selected} onDismiss={close} onNext={openNext}/>}
   </>;
 }
@@ -92,18 +78,11 @@ function Home() {
 function Standalone({ project, study }: { project: Project; study: CaseStudy }) {
   const { t } = useI18n();
   return <>
-    <header className="masthead">
-      <div className="header-inner">
-        <Brand href="./#uvod"/>
-        <div className="header-actions">
-          <a className="text-link back-link" href="./#projekty"><Icon name="arrowLeft" size={17}/>{t('backToProjects')}</a>
-          <LangSwitch/>
-          <ThemeSwitch/>
-        </div>
-      </div>
+    <header className="case-head">
+      <a href="./#projekty">{t('backToProjects')}</a>
+      <Switches/>
     </header>
-    <main className="standalone"><CaseStudyView project={project} study={study} standalone/></main>
-    <Footer home="./#uvod"/>
+    <main><CaseStudyView project={project} study={study} standalone/></main>
   </>;
 }
 

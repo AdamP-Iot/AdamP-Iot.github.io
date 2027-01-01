@@ -7,7 +7,6 @@ export const details: Record<ProjectId, CaseStudy> = {
       cs: 'Zařízení s ESP32, které hlídá signální sloup výrobní linky, aby o jejím stavu věděl i ten, kdo zrovna nestojí u stroje.',
       en: 'An ESP32 device that watches a production line’s signal tower, so people know the line’s status even when they are not standing next to the machine.',
     },
-    
     facts: [{ label: { cs: 'Kde vznikl', en: 'Developed at' }, value: { cs: 'Röchling Industrial', en: 'Röchling Industrial' } }],
     sections: [
       {
@@ -42,7 +41,7 @@ export const details: Record<ProjectId, CaseStudy> = {
       label: { cs: 'Ocenění', en: 'Award' },
       text: { cs: 'Projekt získal 3. místo v krajském kole Středoškolské odborné činnosti 2025 v Jihočeském kraji, v oboru Informatika.', en: 'The project won 3rd place in the 2025 regional round of SOČ, the Czech secondary-school research competition, in the South Bohemian Region, Computer Science category.' },
     },
-    links: [{ label: { cs: 'Výsledková listina SOČ (PDF)', en: 'SOČ results (PDF)' }, url: 'https://www.soc.cz/dokumenty/vysledkove_listiny/2025/2025-JHC.pdf', icon: 'award' }],
+    links: [{ label: { cs: 'Výsledková listina SOČ (PDF)', en: 'SOČ results (PDF)' }, url: 'https://www.soc.cz/dokumenty/vysledkove_listiny/2025/2025-JHC.pdf' }],
   },
   novamoda: {
     id: 'novamoda',
@@ -50,7 +49,6 @@ export const details: Record<ProjectId, CaseStudy> = {
       cs: 'Můj úplně první web. Ukázkový obchod se streetwearem, který jsem napsal od první řádky sám.',
       en: 'My very first website. A demo streetwear shop I wrote myself, from the first line.',
     },
-  
     facts: [{ label: { cs: 'Škola', en: 'School' }, value: { cs: 'FIM UHK', en: 'FIM, University of Hradec Králové' } }],
     sections: [
       {
@@ -83,8 +81,8 @@ export const details: Record<ProjectId, CaseStudy> = {
       },
     ],
     links: [
-      { label: { cs: 'Otevřít školní web', en: 'Open the school site' }, url: 'https://lide.uhk.cz/fim/student/pickaad1/', icon: 'globe' },
-      { label: { cs: 'Zdrojový kód', en: 'Source code' }, url: 'https://github.com/AdamP-Iot/NovaModa', icon: 'github' },
+      { label: { cs: 'Otevřít školní web', en: 'Open the school site' }, url: 'https://lide.uhk.cz/fim/student/pickaad1/' },
+      { label: { cs: 'Zdrojový kód', en: 'Source code' }, url: 'https://github.com/AdamP-Iot/NovaModa' },
     ],
   },
   'muscle-atlas': {
@@ -93,26 +91,25 @@ export const details: Record<ProjectId, CaseStudy> = {
       cs: 'Atlas svalů pro kamarády, kteří nevěděli, jak některé partie trénovat. U každého svalu ukazuje, kam se upíná, co dělá a jak vypadá cvik, který ho zatíží.',
       en: 'A muscle atlas for friends who did not know how to train certain parts. For every muscle it shows where it attaches, what it does and what the exercise that loads it looks like.',
     },
-
     sections: [
       {
         title: { cs: '3D model', en: 'The 3D model' },
         body: {
-          cs: ['Tělo je sestavené z anatomických dat BodyParts3D, která vydalo japonské centrum DBCLS. Každý z 31 svalů v atlasu jde rozsvítit zvlášť. Když vyberete hluboký sval, ty nad ním zprůhlední, takže je vidět, kde opravdu leží.', 'První verze měla kreslenou 2D mapu. Dnešní plochá mapa v tréninkovém plánu je obkreslená přímo z 3D modelu.'],
+          cs: ['Tělo je sestavené z anatomických dat BodyParts3D, která vydalo japonské centrum DBCLS. Každý z 31 svalů v atlasu jde rozsvítit zvlášť. Když vybereš hluboký sval, ty nad ním zprůhlední, takže je vidět, kde opravdu leží.', 'První verze měla kreslenou 2D mapu. Dnešní plochá mapa v tréninkovém plánu je obkreslená přímo z 3D modelu.'],
           en: ['The body is built from BodyParts3D, anatomical data published by the Japanese centre DBCLS. Each of the 31 muscles in the atlas can be lit up on its own. When you pick a deep muscle, the ones above it turn transparent, so you can see where it really lies.', 'The first version had a drawn 2D map. The flat map in the training plan is now traced straight from the 3D model.'],
         },
       },
       {
         title: { cs: 'Cviky', en: 'Exercises' },
         body: {
-          cs: ['Ke každému z 32 cviků patří video s opravdovým člověkem, příprava, provedení a časté chyby. Video se načte z YouTube, až když ho pustíte.'],
+          cs: ['Ke každému z 32 cviků patří video s opravdovým člověkem, příprava, provedení a časté chyby. Video se načte z YouTube, až když ho pustíš.'],
           en: ['Each of the 32 exercises comes with a video of a real person, the setup, the steps and common mistakes. The video loads from YouTube only when you press play.'],
         },
       },
       {
         title: { cs: 'Zdroje', en: 'Sources' },
         body: {
-          cs: ['Doporučení odkazují na publikované studie. Obsah vznikl s pomocí AI a vlastní rešerše a nejsem certifikovaný trenér, takže ho berte jako výchozí bod.'],
+          cs: ['Doporučení odkazují na publikované studie. Obsah vznikl s pomocí AI a vlastní rešerše a nejsem certifikovaný trenér, takže ho ber jako výchozí bod.'],
           en: ['The advice links to published studies. The content was made with the help of AI and my own research, and I am not a certified trainer, so treat it as a starting point.'],
         },
       },
@@ -125,8 +122,8 @@ export const details: Record<ProjectId, CaseStudy> = {
       },
     ],
     links: [
-      { label: { cs: 'Otevřít Muscle Atlas', en: 'Open Muscle Atlas' }, url: 'https://muscle-atlas-adamp.vercel.app/', icon: 'globe' },
-      { label: { cs: 'Zdrojový kód', en: 'Source code' }, url: 'https://github.com/AdamP-Iot/muscle-atlas', icon: 'github' },
+      { label: { cs: 'Otevřít Muscle Atlas', en: 'Open Muscle Atlas' }, url: 'https://muscle-atlas-adamp.vercel.app/' },
+      { label: { cs: 'Zdrojový kód', en: 'Source code' }, url: 'https://github.com/AdamP-Iot/muscle-atlas' },
     ],
   },
   sponty: {
@@ -135,7 +132,6 @@ export const details: Record<ProjectId, CaseStudy> = {
       cs: 'Aplikace pro chvíle, kdy má člověk čas a hledá společnost na konkrétní aktivitu.',
       en: 'An app for the moments when you have time and want company for a specific activity.',
     },
-
     sections: [
       {
         title: { cs: 'Jak to funguje', en: 'How it works' },
@@ -154,7 +150,7 @@ export const details: Record<ProjectId, CaseStudy> = {
       {
         title: { cs: 'Další krok', en: 'Next step' },
         body: {
-          cs: ['První pilot plánuji v Hradci Králové.'],
+          cs: ['První pilot plánuju v Hradci Králové.'],
           en: ['I am planning the first pilot in Hradec Králové.'],
         },
       },
@@ -167,7 +163,6 @@ export const details: Record<ProjectId, CaseStudy> = {
       cs: 'Návrh bakalářské práce o tom, jak z telemetrie aplikace rozpoznat podezřelé chování.',
       en: 'A bachelor’s thesis proposal on recognising suspicious behaviour in application telemetry.',
     },
-    
     facts: [{ label: { cs: 'Fáze', en: 'Stage' }, value: { cs: 'Návrh', en: 'Proposal' } }],
     sections: [
       {
@@ -180,7 +175,7 @@ export const details: Record<ProjectId, CaseStudy> = {
       {
         title: { cs: 'Plán', en: 'The plan' },
         body: {
-          cs: ['Pomocí OpenTelemetry chci sbírat provozní data aplikace. Nad nimi navrhuji pravidla pro detekci anomálií a rozhraní, ve kterém půjde prozkoumat okolnosti konkrétní události.'],
+          cs: ['Pomocí OpenTelemetry chci sbírat provozní data aplikace. Nad nimi navrhuju pravidla pro detekci anomálií a rozhraní, ve kterém půjde prozkoumat okolnosti konkrétní události.'],
           en: ['I want to collect the application’s operational data with OpenTelemetry. On top of it I am designing anomaly detection rules and an interface for investigating the circumstances of a specific event.'],
         },
       },
