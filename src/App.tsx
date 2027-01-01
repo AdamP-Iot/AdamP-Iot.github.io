@@ -1,25 +1,18 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { projectById, type CaseStudy, type Project } from './content/portfolio';
 import { LangProvider, useI18n } from './i18n';
-import { Header, Brand } from './components/Header';
-import { Hero } from './components/Hero';
-import { About } from './components/About';
-import { Hobby } from './components/Hobby';
-import { Tower, useLamp } from './components/Tower';
-import { Projects } from './components/Projects';
-import { Contact, Footer } from './components/Contact';
 import { CaseStudyDialog, CaseStudyView } from './components/CaseStudy';
-import { Icon } from './components/Icon';
-import { LangSwitch } from './components/LangSwitch';
-import { ThemeSwitch } from './components/ThemeSwitch';
+import { Header } from './components/Header';
+import { About, Contact, Hero, Projects, Results } from './components/Home';
+import { Switches } from './components/Switches';
 
+const titleLink = (id: string) => document.querySelector<HTMLElement>('.project h3 a[href="./projekty/' + id + '.html"]');
 const selectedFromUrl = () => projectById(new URL(location.href).searchParams.get('projekt') ?? '');
 
 function Home() {
   const { t } = useI18n();
   const [selected, setSelected] = useState<Project>();
   const opener = useRef<HTMLElement | null>(null);
-  useLamp();
 
   const restoreFocus = () => {
     const target = opener.current ?? document.getElementById('projekty');
@@ -31,7 +24,7 @@ function Home() {
     const sync = () => {
       const current = selectedFromUrl();
       setSelected(current);
-      if (current && !opener.current) opener.current = document.querySelector('a[href="./projekty/' + current.id + '.html"]');
+      if (current && !opener.current) opener.current = titleLink(current.id);
       if (!current && opener.current) restoreFocus();
     };
     sync();
@@ -58,7 +51,7 @@ function Home() {
   function open(project: Project, event: MouseEvent<HTMLAnchorElement>) {
     if (!usable(event)) return;
     event.preventDefault();
-    opener.current = event.currentTarget;
+    opener.current = titleLink(project.id);
     const url = new URL(location.href);
     url.searchParams.set('projekt', project.id);
     history.pushState({ apDetail: true }, '', url);
@@ -71,20 +64,15 @@ function Home() {
     const url = new URL(location.href);
     url.searchParams.set('projekt', project.id);
     history.replaceState(history.state, '', url);
-    opener.current = document.querySelector('a[href="./projekty/' + project.id + '.html"]');
+    opener.current = titleLink(project.id);
     setSelected(project);
   }
 
   return <>
-    <a className="skip-link" href="#projekty">{t('skip')}</a>
+    <a className="skip-link" href="#o-mne">{t('skip')}</a>
     <Header/>
-    <div className="page">
-      <div>
-        <main><Hero/><About/><Hobby/><Projects onOpen={open}/><Contact/></main>
-        <Footer/>
-      </div>
-      <Tower/>
-    </div>
+    <main><Hero/><About/><Projects onOpen={open}/><Results/></main>
+    <Contact/>
     {selected && <CaseStudyDialog key={selected.id} project={selected} onDismiss={close} onNext={openNext}/>}
   </>;
 }
@@ -92,18 +80,11 @@ function Home() {
 function Standalone({ project, study }: { project: Project; study: CaseStudy }) {
   const { t } = useI18n();
   return <>
-    <header className="masthead">
-      <div className="header-inner">
-        <Brand href="./#uvod"/>
-        <div className="header-actions">
-          <a className="text-link back-link" href="./#projekty"><Icon name="arrowLeft" size={17}/>{t('backToProjects')}</a>
-          <LangSwitch/>
-          <ThemeSwitch/>
-        </div>
-      </div>
+    <header className="case-head">
+      <a href="./#projekty">{t('backToProjects')}</a>
+      <Switches/>
     </header>
-    <main className="standalone"><CaseStudyView project={project} study={study} standalone/></main>
-    <Footer home="./#uvod"/>
+    <main><CaseStudyView project={project} study={study} standalone/></main>
   </>;
 }
 

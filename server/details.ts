@@ -7,7 +7,6 @@ export const details: Record<ProjectId, CaseStudy> = {
       cs: 'Zařízení s ESP32, které hlídá signální sloup výrobní linky, aby o jejím stavu věděl i ten, kdo zrovna nestojí u stroje.',
       en: 'An ESP32 device that watches a production line’s signal tower, so people know the line’s status even when they are not standing next to the machine.',
     },
-    
     facts: [{ label: { cs: 'Kde vznikl', en: 'Developed at' }, value: { cs: 'Röchling Industrial', en: 'Röchling Industrial' } }],
     sections: [
       {
@@ -42,7 +41,7 @@ export const details: Record<ProjectId, CaseStudy> = {
       label: { cs: 'Ocenění', en: 'Award' },
       text: { cs: 'Projekt získal 3. místo v krajském kole Středoškolské odborné činnosti 2025 v Jihočeském kraji, v oboru Informatika.', en: 'The project won 3rd place in the 2025 regional round of SOČ, the Czech secondary-school research competition, in the South Bohemian Region, Computer Science category.' },
     },
-    links: [{ label: { cs: 'Výsledková listina SOČ (PDF)', en: 'SOČ results (PDF)' }, url: 'https://www.soc.cz/dokumenty/vysledkove_listiny/2025/2025-JHC.pdf', icon: 'award' }],
+    links: [{ label: { cs: 'Výsledková listina SOČ (PDF)', en: 'SOČ results (PDF)' }, url: 'https://www.soc.cz/dokumenty/vysledkove_listiny/2025/2025-JHC.pdf' }],
   },
   novamoda: {
     id: 'novamoda',
@@ -50,7 +49,6 @@ export const details: Record<ProjectId, CaseStudy> = {
       cs: 'Můj úplně první web. Ukázkový obchod se streetwearem, který jsem napsal od první řádky sám.',
       en: 'My very first website. A demo streetwear shop I wrote myself, from the first line.',
     },
-  
     facts: [{ label: { cs: 'Škola', en: 'School' }, value: { cs: 'FIM UHK', en: 'FIM, University of Hradec Králové' } }],
     sections: [
       {
@@ -83,8 +81,8 @@ export const details: Record<ProjectId, CaseStudy> = {
       },
     ],
     links: [
-      { label: { cs: 'Otevřít školní web', en: 'Open the school site' }, url: 'https://lide.uhk.cz/fim/student/pickaad1/', icon: 'globe' },
-      { label: { cs: 'Zdrojový kód', en: 'Source code' }, url: 'https://github.com/AdamP-Iot/NovaModa', icon: 'github' },
+      { label: { cs: 'Otevřít školní web', en: 'Open the school site' }, url: 'https://lide.uhk.cz/fim/student/pickaad1/' },
+      { label: { cs: 'Zdrojový kód', en: 'Source code' }, url: 'https://github.com/AdamP-Iot/NovaModa' },
     ],
   },
   'muscle-atlas': {
@@ -93,7 +91,6 @@ export const details: Record<ProjectId, CaseStudy> = {
       cs: 'Atlas svalů pro kamarády, kteří nevěděli, jak některé partie trénovat. U každého svalu ukazuje, kam se upíná, co dělá a jak vypadá cvik, který ho zatíží.',
       en: 'A muscle atlas for friends who did not know how to train certain parts. For every muscle it shows where it attaches, what it does and what the exercise that loads it looks like.',
     },
-
     sections: [
       {
         title: { cs: '3D model', en: 'The 3D model' },
@@ -125,8 +122,8 @@ export const details: Record<ProjectId, CaseStudy> = {
       },
     ],
     links: [
-      { label: { cs: 'Otevřít Muscle Atlas', en: 'Open Muscle Atlas' }, url: 'https://muscle-atlas-adamp.vercel.app/', icon: 'globe' },
-      { label: { cs: 'Zdrojový kód', en: 'Source code' }, url: 'https://github.com/AdamP-Iot/muscle-atlas', icon: 'github' },
+      { label: { cs: 'Otevřít Muscle Atlas', en: 'Open Muscle Atlas' }, url: 'https://muscle-atlas-adamp.vercel.app/' },
+      { label: { cs: 'Zdrojový kód', en: 'Source code' }, url: 'https://github.com/AdamP-Iot/muscle-atlas' },
     ],
   },
   sponty: {
@@ -135,7 +132,6 @@ export const details: Record<ProjectId, CaseStudy> = {
       cs: 'Aplikace pro chvíle, kdy má člověk čas a hledá společnost na konkrétní aktivitu.',
       en: 'An app for the moments when you have time and want company for a specific activity.',
     },
-
     sections: [
       {
         title: { cs: 'Jak to funguje', en: 'How it works' },
@@ -167,7 +163,6 @@ export const details: Record<ProjectId, CaseStudy> = {
       cs: 'Návrh bakalářské práce o tom, jak z telemetrie aplikace rozpoznat podezřelé chování.',
       en: 'A bachelor’s thesis proposal on recognising suspicious behaviour in application telemetry.',
     },
-    
     facts: [{ label: { cs: 'Fáze', en: 'Stage' }, value: { cs: 'Návrh', en: 'Proposal' } }],
     sections: [
       {

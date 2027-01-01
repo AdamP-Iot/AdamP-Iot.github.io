@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { projects, type CaseStudy, type Project } from '../content/portfolio';
 import { statusLabel, useI18n } from '../i18n';
-import { Icon } from './Icon';
-import { detailHref } from './Projects';
+import { detailHref } from './Home';
 
 export function nextProject(project: Project) {
   const index = projects.findIndex(item => item.id === project.id);
@@ -25,39 +24,30 @@ export function CaseStudyView({ project, study, standalone = false, onNext }: {
   const Part = standalone ? 'h2' : 'h3';
   const next = nextProject(project);
 
-  return <article className={'case case-' + project.id}>
-    <header className="case-head">
-      <Heading className="case-title" id="case-title">{p(project.name)}</Heading>
-      <p className="case-lead">{p(study.lead)}</p>
-    </header>
-
-    <dl className="case-facts">
-      <div><dt>{t('factStatus')}</dt><dd><i className={'lamp lamp-' + project.status} aria-hidden="true"/>{p(statusLabel[project.status])}</dd></div>
-      {project.year && <div><dt>{t('factYear')}</dt><dd>{project.year}</dd></div>}
-      {study.facts?.map(fact => <div key={fact.label.cs}><dt>{p(fact.label)}</dt><dd>{p(fact.value)}</dd></div>)}
-      <div><dt>{t('factTech')}</dt><dd>{project.technologies.map(tech => p(tech)).join(', ')}</dd></div>
-    </dl>
-
-    {project.image && <img className="case-image" src={project.image.file} alt={p(project.image.alt)} width={project.image.width} height={project.image.height}/>}
-
-    <div className="case-sections">
-      {study.sections.map(section => <section className="case-section" key={section.title.cs}>
-        <Part>{p(section.title)}</Part>
-        <div>{section.body[lang].map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
-      </section>)}
+  return <article className="case">
+    <Heading className="case-title">{p(project.name)}</Heading>
+    <div className="case-body">
+      <div className="case-side">
+        <dl>
+          <div><dt>{t('factStatus')}</dt><dd>{p(statusLabel[project.status])}</dd></div>
+          <div><dt>{t('factYear')}</dt><dd>{project.year}</dd></div>
+          {study.facts?.map(fact => <div key={fact.label.cs}><dt>{p(fact.label)}</dt><dd>{p(fact.value)}</dd></div>)}
+          <div><dt>{t('factTech')}</dt><dd>{project.technologies.map(tech => p(tech)).join(', ')}</dd></div>
+        </dl>
+        {project.image && <img src={project.image.file} alt={p(project.image.alt)} width={project.image.width} height={project.image.height}/>}
+      </div>
+      <div className="case-text">
+        <p className="lead">{p(study.lead)}</p>
+        {study.sections.map(section => <section key={section.title.cs}>
+          <Part>{p(section.title)}</Part>
+          {section.body[lang].map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+        </section>)}
+        {study.note && <section><Part>{p(study.note.label)}</Part><p>{p(study.note.text)}</p></section>}
+        {study.links.length > 0 && <p className="links">
+          {study.links.map(link => <a key={link.url} href={link.url} target="_blank" rel="noopener">{p(link.label)}<span className="unseen"> ({t('newWindow')})</span></a>)}
+        </p>}
+      </div>
     </div>
-
-    {study.note && <section className="case-section">
-      <Part>{p(study.note.label)}</Part>
-      <div><p>{p(study.note.text)}</p></div>
-    </section>}
-
-    {study.links.length > 0 && <div className="case-links">
-      {study.links.map(link => <a key={link.url} className="button" href={link.url} target="_blank" rel="noopener" aria-label={p(link.label) + ' (' + t('newWindow') + ')'}>
-        <Icon name={link.icon} size={18}/>{p(link.label)}
-      </a>)}
-    </div>}
-
     <a className="case-next" href={detailHref(next)} onClick={event => onNext?.(next, event)}>
       <span>{t('nextProject')}</span>
       <strong>{p(next.name)}</strong>
@@ -113,20 +103,14 @@ export function CaseStudyDialog({ project, onDismiss, onNext }: {
     return () => controller.abort();
   }, [project.id, attempt]);
 
-
   return <dialog className="case-dialog" ref={dialog} aria-label={p(project.name)} onCancel={event => { event.preventDefault(); onDismiss(); }}>
-    <div className="case-bar">
-      <p className="case-bar-title">{p(project.name)}</p>
-      <button type="button" className="icon-button" aria-label={t('close')} title={t('close')} onClick={onDismiss} ref={closeButton}><Icon name="close" size={18}/></button>
-    </div>
-    <div className="case-shell">
-      {study ? <CaseStudyView project={project} study={study} onNext={onNext}/>
-        : failed ? <div className="case-status" role="status">
+    <button type="button" className="case-close" onClick={onDismiss} ref={closeButton}>{t('close')}</button>
+    {study ? <CaseStudyView project={project} study={study} onNext={onNext}/>
+      : failed ? <div className="case-status" role="status">
           <p>{t('loadError')}</p>
-          <button type="button" className="button" onClick={() => { setFailed(false); setAttempt(attempt + 1); }}>{t('retry')}</button>
-          <a className="text-link" href={detailHref(project)}>{t('openPage')}</a>
+          <button type="button" onClick={() => { setFailed(false); setAttempt(attempt + 1); }}>{t('retry')}</button>
+          <a href={detailHref(project)}>{t('openPage')}</a>
         </div>
         : <p className="case-status" role="status">{t('loading')}</p>}
-    </div>
   </dialog>;
 }
